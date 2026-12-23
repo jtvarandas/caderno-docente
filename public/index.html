@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <title>Caderno Docente — Additio Style</title>
+
+  <!-- iPad & iOS PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Caderno Docente" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#E54858" />
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <!-- Lock / Password Screen -->
+  <div id="lock-screen" class="lock-screen" aria-live="polite">
+    <div class="lock-card">
+      <div class="lock-brand">
+        <span class="brand-grid-icon" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </span>
+        <div class="brand-wordmark">
+          <span class="brand-title">caderno app</span>
+          <span class="brand-sub">offline &amp; online encriptado</span>
+        </div>
+      </div>
+
+      <div id="lock-mode-badge" class="lock-mode-badge"></div>
+      <h1 id="lock-heading" class="lock-heading">Aceder ao Caderno</h1>
+      <p id="lock-subtitle" class="lock-subtitle">Introduz a tua palavra-passe para desencriptar os dados.</p>
+
+      <form id="lock-form" class="lock-form" autocomplete="off">
+        <div class="form-field">
+          <label for="lock-password">Palavra-passe</label>
+          <div class="password-input-wrap">
+            <input type="password" id="lock-password" required minlength="4" placeholder="••••••••" autocomplete="current-password" />
+            <button type="button" id="toggle-pwd-vis" class="icon-btn-subtle" title="Mostrar/ocultar">👁</button>
+          </div>
+        </div>
+
+        <div id="lock-confirm-wrap" class="form-field hidden">
+          <label for="lock-password-confirm">Confirmar palavra-passe</label>
+          <input type="password" id="lock-password-confirm" minlength="4" placeholder="Repete a palavra-passe" autocomplete="new-password" />
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="lock-remember" checked />
+          <span>Manter desbloqueado nesta sessão</span>
+        </label>
+
+        <div id="lock-error" class="lock-error hidden"></div>
+
+        <button type="submit" id="lock-submit" class="btn-primary-coral btn-full">Entrar</button>
+      </form>
+
+      <div class="lock-footer-actions">
+        <button type="button" id="lock-import-btn" class="btn-link-subtle">Restaurar cópia encriptada (.enc)</button>
+        <input type="file" id="lock-import-file" class="hidden" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Top Header (changes color dynamically when inside a group!) -->
+    <header id="app-header" class="app-header">
+      <div class="header-left">
+        <button id="menu-toggle-btn" class="header-menu-btn" aria-label="Abrir menu lateral" title="Menu">
+          <span class="brand-grid-icon small">
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+        <button id="brand-home-btn" class="header-brand-btn" title="Ir para Hoje">
+          <span class="header-brand-title">caderno app</span>
+          <span class="header-brand-sub">docente</span>
+        </button>
+      </div>
+
+      <!-- Dynamic center navigation when inside a group -->
+      <nav id="header-group-nav" class="header-group-nav hidden" aria-label="Navegação do grupo"></nav>
+
+      <div class="header-right">
+        <div id="header-search-wrap" class="header-search-wrap hidden">
+          <input type="search" id="header-search-input" placeholder="Procurar aluno..." aria-label="Procurar aluno" />
+        </div>
+        <button id="sync-status-btn" class="sync-pill" title="Estado de sincronização e modo offline">
+          <span class="sync-dot"></span>
+          <span id="sync-status-text">Offline</span>
+        </button>
+        <button id="quick-cal-btn" class="header-icon-btn" title="Calendário" aria-label="Calendário"></button>
+        <button id="lock-now-btn" class="header-icon-btn" title="Bloquear com palavra-passe" aria-label="Bloquear"></button>
+        <button id="header-more-btn" class="header-icon-btn hidden" title="Mais opções" aria-label="Mais opções"></button>
+      </div>
+    </header>
+
+    <!-- Slide-over Sidebar Drawer (identical to Additio) -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+    <aside id="app-sidebar" class="app-sidebar" aria-label="Menu principal">
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-offline-card">
+          <div class="offline-card-title">Modo Offline iPad</div>
+          <div id="sidebar-pwa-status" class="offline-card-sub">Pronto para funcionar sem internet</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main View Content -->
+    <main id="app-main" class="app-main"></main>
+
+    <!-- Popover / Dropdown container -->
+    <div id="popover-layer" class="popover-layer hidden"></div>
+
+    <!-- Modal Layer -->
+    <div id="modal-layer" class="modal-layer hidden" role="dialog" aria-modal="true">
+      <div class="modal-backdrop" id="modal-backdrop"></div>
+      <div class="modal-dialog" id="modal-dialog"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
