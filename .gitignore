@@ -1,0 +1,10 @@
+.local_dev_vault.json
+.DS_Store
+node_modules/
+.netlify/
+.netlify
+*.enc
+*.db
+*.sqlite
+*.sqlite3
+*.bak

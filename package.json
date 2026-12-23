@@ -1,0 +1,9 @@
+{
+  "name": "caderno-docente",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Caderno Docente PWA offline-first com sincronização encriptada no Netlify",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
